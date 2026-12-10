@@ -1,0 +1,7 @@
+[project]
+name = "mundial-ai"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["flask>=3.1,<4", "flask-cors>=5,<7", "flask-limiter>=3.9,<5", "gunicorn>=23,<24", "openai>=1.60,<3", "python-dotenv>=1,<2"]
+[dependency-groups]
+dev = ["pytest>=8,<10"]

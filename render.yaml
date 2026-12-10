@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mundial-ai-api
+    runtime: python
+    buildCommand: uv sync --no-dev
+    startCommand: uv run --no-dev gunicorn --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
