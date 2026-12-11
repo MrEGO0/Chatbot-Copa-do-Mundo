@@ -13,6 +13,7 @@ def create_app():
     app = Flask(__name__)
     app.config['MAX_CONTENT_LENGTH'] = 100000
     CORS(app, resources={r'/chat': {'origins': ORIGINS}, r'/health': {'origins': ORIGINS}})
+    print("CORS",ORIGINS)
     # Limites locais por processo; produção distribuída requer armazenamento compartilhado.
     limiter = Limiter(get_remote_address, app=app, storage_uri='memory://')
     def error(message, status): return jsonify(ok=False, error=message), status
